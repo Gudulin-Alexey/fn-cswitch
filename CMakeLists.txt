@@ -4,6 +4,10 @@ project(fn-cswitch
     LANGUAGES CXX
 )
 
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT AND NOT "$ENV{HOME}" STREQUAL "")
+    set(CMAKE_INSTALL_PREFIX "$ENV{HOME}/.local" CACHE PATH "Install path prefix" FORCE)
+endif()
+
 list(APPEND SOURCES
     main.cpp       
 )
@@ -20,3 +24,10 @@ target_link_libraries(${PROJECT_NAME}
         ${FRAMEWORK_CoreFoundation}
         ${FRAMEWORK_Carbon}
 )
+
+install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION bin)
+
+option(FN_CSWITCH_INSTALL_LAUNCH_AGENT "Install and start the user LaunchAgent" ON)
+if(FN_CSWITCH_INSTALL_LAUNCH_AGENT)
+    install(SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/cmake/install-launch-agent.cmake")
+endif()
